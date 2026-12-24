@@ -114,6 +114,7 @@ export interface SlatProductDto {
   matchMode: SlatMatchMode;
   title: string;
   status: number;
+  maxTicketsPerUser?: number;
   tiers: SlatTierDto[];
 }
 
@@ -135,7 +136,6 @@ export interface ScheduleResponse {
     stopBetBefore?: number;
     drawDelay?: number;
     autoGenerate?: boolean;
-    scheduledDrawTime?: string | null;
     scheduledDrawTimes?: string[] | null;
     startDate?: string | null;
     maxPrize?: string;

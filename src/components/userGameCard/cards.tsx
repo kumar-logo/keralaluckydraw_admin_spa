@@ -79,16 +79,38 @@ const ThreeDigitCard = ({ g }: { g: UserGame }) => (
           flexDirection: 'column',
           alignItems: 'flex-start',
           gap: 2,
+          minWidth: 0,
         }}
       >
-        <span style={{ fontSize: 9, color: 'rgba(255,255,255,0.6)' }}>
-          {g.isManual
-            ? 'Manual Draw'
-            : g.drawDue
-              ? 'Awaiting Draw'
-              : isQuick(g)
-                ? 'Next Draw'
-                : 'New Draw'}
+        <span
+          style={{
+            maxWidth: '100%',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+            whiteSpace: 'nowrap',
+            lineHeight: 1.2,
+          }}
+          title={g.gameName}
+        >
+          <span
+            style={{
+              fontSize: 11,
+              fontWeight: 800,
+              textTransform: 'uppercase',
+            }}
+          >
+            {g.gameName}
+          </span>
+          <span style={{ fontSize: 9, color: 'rgba(255,255,255,0.6)' }}>
+            {' · '}
+            {g.isManual
+              ? 'Manual Draw'
+              : g.drawDue
+                ? 'Awaiting Draw'
+                : isQuick(g)
+                  ? 'Next Draw'
+                  : 'New Draw'}
+          </span>
         </span>
         <DrawTimer g={g} />
       </div>
