@@ -358,6 +358,7 @@ const ConfigTab = ({
         matchMode: SlatMatchMode.Ladder,
         title: '',
         status: 1,
+        maxTicketsPerUser: 50,
         tiers: [],
       },
     ]);
@@ -1074,7 +1075,7 @@ const ConfigTab = ({
                       style={{ width: '100%' }}
                     />
                   </Col>
-                  <Col xs={12} md={5}>
+                  <Col xs={12} md={4}>
                     <div style={ENGINE_LABEL_STYLE}>Match Mode</div>
                     <Select
                       value={product.matchMode}
@@ -1086,7 +1087,7 @@ const ConfigTab = ({
                       ]}
                     />
                   </Col>
-                  <Col xs={12} md={6}>
+                  <Col xs={12} md={5}>
                     <div style={ENGINE_LABEL_STYLE}>Title</div>
                     <Input
                       placeholder="e.g. Straight"
@@ -1094,6 +1095,26 @@ const ConfigTab = ({
                       onChange={(e) =>
                         setSlatProduct(pi, 'title', e.target.value)
                       }
+                    />
+                  </Col>
+                  <Col xs={12} md={6}>
+                    <Tooltip title="Most tickets one player can buy in this slot for each draw. 0 means no limit.">
+                      <div style={ENGINE_LABEL_STYLE}>Max Tickets / Player</div>
+                    </Tooltip>
+                    <InputNumber
+                      min={0}
+                      max={100000}
+                      precision={0}
+                      addonAfter="per draw"
+                      value={product.maxTicketsPerUser ?? 50}
+                      onChange={(val) =>
+                        setSlatProduct(
+                          pi,
+                          'maxTicketsPerUser',
+                          (val as number | null) ?? 50,
+                        )
+                      }
+                      style={{ width: '100%' }}
                     />
                   </Col>
                   <Col xs={12} md={4}>

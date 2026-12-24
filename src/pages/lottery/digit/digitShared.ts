@@ -114,6 +114,7 @@ export interface SlatProductDto {
   matchMode: SlatMatchMode;
   title: string;
   status: number;
+  maxTicketsPerUser?: number;
   tiers: SlatTierDto[];
 }
 
